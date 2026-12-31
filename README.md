@@ -4,7 +4,7 @@
 
 Adds dynamic fields to Divi 5 loops and displays projects grouped by category.
 
-**Version** 1.3.0 · **WordPress** 5.7 or later · **PHP** 7.4 or later · **Divi** 5
+**Version** 1.4.0 · **WordPress** 5.7 or later · **PHP** 7.4 or later · **Divi** 5
 
 ## Installation
 
@@ -14,13 +14,20 @@ Adds dynamic fields to Divi 5 loops and displays projects grouped by category.
 
 Do not use GitHub's **Code → Download ZIP** button: the folder it contains has a different name, and WordPress would install it as a separate plugin.
 
-The plugin folder is named `c2b-divi-projects`. Do not rename it.
-
 ## Updates
 
 From version 1.3.0, new versions appear in **Dashboard → Updates** like any other plugin, and in tools that rely on WordPress update data, such as MainWP. The plugin must be active and the site must run WordPress 5.8 or later.
 
-To go from an earlier version to 1.3.0, upload the new ZIP over the previous version. With MainWP, use **Install Plugins → Upload .zip file** and select **Overwrite existing version**.
+### From a version earlier than 1.4.0
+
+The plugin folder was named `c2b-divi-projects`. WordPress identifies a plugin by its folder, so version 1.4.0 is installed next to the previous one:
+
+1. Upload the new ZIP and activate the plugin. The previous copy is deactivated automatically, and the fields keep working.
+2. Delete the previous copy, listed under the same name with an earlier version number.
+
+Do not use the update button to go from 1.3.0 to 1.4.0: WordPress would replace the folder and leave the plugin inactive. If this happens, activate it again on the Plugins page. Layouts are not affected.
+
+### How updates are detected
 
 The site reads a small file attached to the latest GitHub release, when WordPress checks for updates. The plugin sends neither the site address nor any other information about the site; as with any request, GitHub sees the server's IP address. A new version can take up to 12 hours to appear: use **Check again** on the Updates page to see it sooner.
 
@@ -86,6 +93,7 @@ Each category then lists only the projects assigned directly to it, without thos
 
 ## Changelog
 
+- **1.4.0**: the plugin folder is now named `create2be-divi-dynamic-content`, like the plugin. See Updates for the transition.
 - **1.3.0**: new versions are offered in WordPress and MainWP.
 - **1.2.0**: field names are now in English; the former French names remain supported.
 - **1.1.2**: previous version.
@@ -96,7 +104,7 @@ Each category then lists only the projects assigned directly to it, without thos
 
 ## Publishing a new version
 
-1. Change `Version` in `c2b-divi-projects.php`, and `Tested up to`, `Requires at least` or `Requires PHP` if needed. Update this README.
+1. Change `Version` in `create2be-divi-dynamic-content.php`, and `Tested up to`, `Requires at least` or `Requires PHP` if needed. Update this README.
 2. Push to `main` and wait for the tests to pass.
 3. Publish a GitHub release whose tag is the bare version number. Do not mark it as a pre-release.
 

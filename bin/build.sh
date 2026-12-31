@@ -3,9 +3,9 @@
 # WordPress uses it to recognize the plugin when updating.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-folder=c2b-divi-projects
+folder=create2be-divi-dynamic-content
 mkdir -p "dist/$folder"
-cp -R updates.php c2b-divi-projects.php fields.php LICENSE "dist/$folder/"
+cp -R updates.php projects.php create2be-divi-dynamic-content.php fields.php LICENSE "dist/$folder/"
 cd dist
 zip -qrX create2be-divi-dynamic-content.zip "$folder"
 echo "dist/create2be-divi-dynamic-content.zip"

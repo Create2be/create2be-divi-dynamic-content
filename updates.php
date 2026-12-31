@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 // Same value as the Update URI header. Also the base of every address used below.
 const REPOSITORY = 'https://github.com/Create2be/create2be-divi-dynamic-content';
 // Installation folder and main file. Must never change.
-const SLUG = 'c2b-divi-projects';
+const SLUG = 'create2be-divi-dynamic-content';
 
 add_filter( 'update_plugins_github.com', __NAMESPACE__ . '\\offer_update', 10, 3 );
 add_filter( 'plugins_api', __NAMESPACE__ . '\\update_details', 10, 3 );

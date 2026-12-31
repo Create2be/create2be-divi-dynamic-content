@@ -38,7 +38,7 @@ foreach (get_plugins() as $file => $data) {
 }
 
 $guard('Plugin', static function () use ($check) {
-    $check('c2b-divi-projects is active', is_plugin_active('c2b-divi-projects/c2b-divi-projects.php'));
+    $check('create2be-divi-dynamic-content is active', is_plugin_active('create2be-divi-dynamic-content/create2be-divi-dynamic-content.php'));
 });
 
 $guard('Dynamic Content and The Events Calendar', static function () use ($check, $requires) {
@@ -72,7 +72,7 @@ $guard('Projects by category', static function () use ($check) {
 });
 
 $guard('Updates', static function () use ($check) {
-    $file = 'c2b-divi-projects/c2b-divi-projects.php';
+    $file = 'create2be-divi-dynamic-content/create2be-divi-dynamic-content.php';
     $installed = get_plugin_data(WP_PLUGIN_DIR . "/$file", false, false);
     $check('Update URI header matches the repository', $installed['UpdateURI'] === Create2be\DynamicContent\Updates\REPOSITORY, $installed['UpdateURI']);
 
@@ -108,7 +108,7 @@ $guard('Updates', static function () use ($check) {
 
     require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
     $reply = $release;
-    $details = plugins_api('plugin_information', ['slug' => 'c2b-divi-projects']);
+    $details = plugins_api('plugin_information', ['slug' => 'create2be-divi-dynamic-content']);
     $check('details window', !is_wp_error($details) && $details->version === '99.1.0', $details);
     remove_filter('pre_http_request', $mock);
     delete_site_transient('update_plugins');

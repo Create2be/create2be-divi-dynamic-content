@@ -22,7 +22,7 @@ jobs:
           ref: ${{ github.event.release.tag_name }}
       - name: Check that the tag matches the plugin version
         run: |
-          version=$(sed -n 's/^ \* Version:[[:space:]]*//p' c2b-divi-projects.php | head -1)
+          version=$(sed -n 's/^ \* Version:[[:space:]]*//p' create2be-divi-dynamic-content.php | head -1)
           if [ "$TAG" != "$version" ]; then
             echo "::error::The tag is $TAG but the plugin version is $version."
             exit 1

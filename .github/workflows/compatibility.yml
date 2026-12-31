@@ -69,16 +69,28 @@ jobs:
           # The first command after activating third-party plugins may stop silently.
           wp plugin list || true
           wp plugin install "$GITHUB_WORKSPACE/dist/create2be-divi-dynamic-content.zip" --activate
-          wp plugin is-active c2b-divi-projects
+          wp plugin is-active create2be-divi-dynamic-content
 
       - name: Compatibility tests
         run: cd "$SITE" && wp eval-file "$GITHUB_WORKSPACE/tests/compat.php"
+
+      - name: Replacement of the former folder
+        run: |
+          cd "$SITE"
+          wp plugin deactivate create2be-divi-dynamic-content
+          curl -fsSL -o /tmp/former.zip https://github.com/Create2be/create2be-divi-dynamic-content/releases/download/1.3.0/create2be-divi-dynamic-content.zip
+          wp plugin install /tmp/former.zip --activate
+          wp plugin activate create2be-divi-dynamic-content
+          wp plugin is-active create2be-divi-dynamic-content
+          if wp plugin is-active c2b-divi-projects; then exit 1; fi
+          wp plugin delete c2b-divi-projects
+          wp eval 'exit( function_exists( "c2b_521_matches" ) ? 0 : 1 );'
 
       - name: PHP errors from the plugin
         if: always()
         run: |
           log="$SITE/wp-content/debug.log"
-          if [ -f "$log" ] && grep -E 'plugins/c2b-divi-projects/' "$log"; then exit 1; fi
+          if [ -f "$log" ] && grep -E 'plugins/create2be-divi-dynamic-content/' "$log"; then exit 1; fi
 
   alert:
     name: Open an issue on failure
