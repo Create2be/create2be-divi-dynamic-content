@@ -4,13 +4,17 @@
  * Author: Create2be
  * Author URI: https://create2.be
  * Description: Champs dynamiques pour les boucles Divi 5, The Events Calendar et filtrage des projets par catégorie parente.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Requires PHP: 7.4
+ * Requires at least: 5.7
+ * Tested up to: 7.2
+ * Update URI: https://github.com/Create2be/create2be-divi-dynamic-content
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 use ET\Builder\Packages\Module\Options\Loop\LoopContext;
 defined('ABSPATH') || exit;
+require_once __DIR__ . '/updates.php';
 
 add_filter('divi_loop_data_before_execution', static function ($data) {
     $args = $data['query_args'] ?? [];
