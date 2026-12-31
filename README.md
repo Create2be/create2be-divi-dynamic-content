@@ -1,12 +1,14 @@
 # Create2be – Divi Dynamic Content
 
+**[⬇ Download the plugin (ZIP)](https://github.com/Create2be/create2be-divi-dynamic-content/releases/latest/download/create2be-divi-dynamic-content.zip)** — do not use the green **Code** button, which does not provide an installable version.
+
 Adds dynamic fields to Divi 5 loops and displays projects grouped by category.
 
 **Version** 1.2.0 · **WordPress** 5.7 or later · **PHP** 7.4 or later · **Divi** 5
 
 ## Installation
 
-1. [Download the latest version](https://github.com/Create2be/create2be-divi-dynamic-content/releases/latest/download/create2be-divi-dynamic-content.zip) (ZIP).
+1. Download the ZIP with the link above.
 2. In WordPress, go to **Plugins → Add Plugin → Upload Plugin**.
 3. Select the ZIP, install it, then activate the plugin.
 
